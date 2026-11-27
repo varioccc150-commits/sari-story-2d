@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sari Story</title>
+<style>
+body {
+  margin: 0;
+  background: #171717;
+  display: flex;
+  justify-content: center;
+}
+canvas {
+  width: 100%;
+  max-width: 405px;
+  height: auto;
+}
+</style>
+</head>
+<body>
+<canvas id="scene" width="720" height="1280"></canvas>
+<script>
+const c = document.getElementById("scene");
+const ctx = c.getContext("2d");
+let frame = 0;
+
+function draw() {
+  frame++;
+  ctx.fillStyle = "#87CEEB";
+  ctx.fillRect(0, 0, 720, 1280);
+
+  // Sun
+  ctx.fillStyle = "#FFD54F";
+  ctx.beginPath();
+  ctx.arc(580, 150, 70, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Grass
+  ctx.fillStyle = "#65A94F";
+  ctx.fillRect(0, 900, 720, 380);
+
+  // House
+  ctx.fillStyle = "#D7A16C";
+  ctx.fillRect(390, 560, 260, 340);
+  ctx.fillStyle = "#884B35";
+  ctx.beginPath();
+  ctx.moveTo(360, 560);
+  ctx.lineTo(520, 400);
+  ctx.lineTo(680, 560);
+  ctx.fill();
+
+  // Boy walking
+  let x = 130 + Math.min(frame * 1.2, 180);
+  let swing = Math.sin(frame * 0.15) * 30;
+
+  ctx.save();
+  ctx.translate(x, 0);
+
+  // Head
+  ctx.fillStyle = "#F2C49A";
+  ctx.beginPath();
+  ctx.arc(0, 690, 65, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = "#222";
+  ctx.lineWidth = 7;
+  ctx.stroke();
+
+  // Hair
+  ctx.fillStyle = "#57351F";
+  ctx.beginPath();
+  ctx.arc(0, 660, 65, Math.PI, 0);
+  ctx.fill();
+
+  // Eyes
+  ctx.fillStyle = "#222";
+  ctx.beginPath();
+  ctx.arc(-22, 690, 7, 0, Math.PI * 2);
+  ctx.arc(22, 690, 7, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Body
+  ctx.strokeStyle = "#8B5A35";
+  ctx.lineWidth = 38;
+  ctx.beginPath();
+  ctx.moveTo(0, 760);
+  ctx.lineTo(0, 920);
+  ctx.stroke();
+
+  // Arms and legs
+  ctx.strokeStyle = "#222";
+  ctx.lineWidth = 13;
+  ctx.beginPath();
+  ctx.moveTo(0, 790);
+  ctx.lineTo(-55, 850 + swing);
+  ctx.moveTo(0, 790);
+  ctx.lineTo(55, 850 - swing);
+  ctx.moveTo(0, 920);
+  ctx.lineTo(-30 + swing, 1040);
+  ctx.moveTo(0, 920);
+  ctx.lineTo(30 - swing, 1040);
+  ctx.stroke();
+
+  ctx.restore();
+
+  // Title
+  ctx.fillStyle = "white";
+  ctx.font = "bold 40px sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText("ក្មេងប្រុសក្រីក្រ", 360, 1160);
+}
+
+function animate() {
+  draw();
+  requestAnimationFrame(animate);
+}
+animate();
+</script>
+</body>
+</html>
